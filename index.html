@@ -74,22 +74,37 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:8px 0 14px}
 .contact{text-align:center;background:linear-gradient(135deg,rgba(56,225,255,.12),rgba(124,108,255,.12));border:1px solid rgba(56,225,255,.35);border-radius:22px;padding:52px 28px;margin:70px 0 30px}
 .contact p{color:var(--muted);margin:12px auto 28px;max-width:560px}
 footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+
+#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.85;pointer-events:none}
+.hero{position:relative}
+.hero>*{position:relative;z-index:1}
+.type-caret{display:inline-block;width:3px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.story{display:grid;gap:0;max-width:860px}
+.chapter{display:grid;grid-template-columns:130px 1fr;gap:26px;padding:30px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.chapter{grid-template-columns:1fr;gap:8px}}
+.chapter .yr{font-size:1.5rem;font-weight:800;color:transparent;background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text}
+.chapter h3{margin-bottom:6px}
+.chapter p{color:var(--muted)}
+.card,.feature,.stat{transform-style:preserve-3d;will-change:transform}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">zenas<span>.</span></a>
   <div class="navlinks">
-    <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+    <a href="#story">Story</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
     <a href="#education">Education</a><a href="#contact">Contact</a>
   </div>
 </div></nav>
 
 <div class="wrap" id="top">
-  <header class="hero">
+  <header class="hero"><canvas id="bg3d" aria-hidden="true"></canvas>
     <div>
       <span class="badge">● Open to remote tech roles &amp; internships</span>
       <h1>Geenesh Acharya<br><span class="grad">Full-Stack Developer</span></h1>
+      <p style="font-size:1.05rem;color:#bfeaff;margin-top:14px">I build <span id="typed"></span><span class="type-caret"></span></p>
       <p class="lead">I build web platforms and IoT systems — React, Django, Python — and ship them live.
       SNHU Computer Science student with a 4.0 GPA, a completed B.S. in Computing, and a U.S. Army Reserve
       soldier with an active DoD Secret clearance.</p>
@@ -117,6 +132,27 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0 40px;colo
     <div class="stat"><b>20+</b><span>Projects on GitHub</span></div>
   </div>
   <p style="color:var(--muted);font-size:.82rem">* B.S. Computing completed (LMU, 2024) · B.S. Computer Science in progress (SNHU, 2028)</p>
+
+  
+  <section id="story" class="reveal">
+    <div class="kicker">My Story</div>
+    <h2>From Itahari to Texas</h2>
+    <p class="sub">Not a straight line — a built one. Every chapter below is verifiable: degrees, deployments, and code you can open.</p>
+    <div class="story">
+      <div class="chapter reveal"><div class="yr">2022</div><div><h3>🇳🇵 Itahari, Nepal — where it started</h3>
+      <p>Started my B.S. in Computing at Itahari International College (London Metropolitan University) while working as a web developer at Suktas — learning by shipping real client websites, not just coursework.</p></div></div>
+      <div class="chapter reveal"><div class="yr">2023</div><div><h3>🏆 Hackathon winner &amp; IoT presenter</h3>
+      <p>Won the IIC Quest Hackathon, presented IoT work at Futurama 2023, and interned as a full-stack developer at ING Skill Academy in Kathmandu.</p></div></div>
+      <div class="chapter reveal"><div class="yr">2024</div><div><h3>🛰️ Astrobot Rover + a new country</h3>
+      <p>Graduated with Upper Second Class Honours after building the Astrobot Rover — a sensor rover streaming live telemetry to a React + Django platform. Then moved to the United States and started over in Houston, Texas.</p></div></div>
+      <div class="chapter reveal"><div class="yr">2025</div><div><h3>🎖️ U.S. Army Reserve &amp; American citizen</h3>
+      <p>Enlisted as a Petroleum Supply Specialist (92F), graduated as Honor Graduate at both Basic Training and AIT, earned an active DoD Secret clearance, and naturalized as a U.S. citizen at Fort Jackson on July 16, 2025.</p></div></div>
+      <div class="chapter reveal"><div class="yr">2026</div><div><h3>🎓 SNHU 4.0, Molex, and building in public</h3>
+      <p>Now in Killeen, Texas: B.S. Computer Science at SNHU with a 4.0 GPA (100% funded through Walmart Live Better U), full-time at Molex, IBM + Google certificates done — and this website, deployed from GitHub, as proof of work.</p></div></div>
+      <div class="chapter reveal"><div class="yr">Next</div><div><h3>🚀 Remote tech role + M.S. Cyber Security</h3>
+      <p>The goal: a remote IT / software / cybersecurity role where I ship real products, and a master's in Cyber Security. If you're hiring — this site is my interview before the interview.</p></div></div>
+    </div>
+  </section>
 
   <section id="skills" class="reveal">
     <div class="kicker">Skills</div>
@@ -234,7 +270,29 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0 40px;colo
 
 <footer>© 2026 Geenesh Acharya · Built and deployed by me — zenas.netlify.app · Killeen, Texas</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+// Typing effect
+(function(){const words=['full-stack web apps.','IoT rover platforms.','AI-assisted workflows.','live telemetry dashboards.','software that ships.'];const el=document.getElementById('typed');let w=0,i=0,del=false;
+function tick(){const word=words[w];el.textContent=word.slice(0,i);if(!del){i++;if(i>word.length){del=true;return setTimeout(tick,1500)}}else{i--;if(i===0){del=false;w=(w+1)%words.length}}setTimeout(tick,del?34:62)}tick()})();
+// Animated counters
+document.querySelectorAll('.stat b').forEach(el=>{const raw=el.textContent;const num=parseFloat(raw);if(isNaN(num))return;const dec=raw.includes('.')?1:0;let start=null;
+function step(ts){if(!start)start=ts;const p=Math.min((ts-start)/1400,1);el.textContent=(num*p).toFixed(dec)+(raw.includes('+')&&p===1?'+':'');if(p<1)requestAnimationFrame(step)}
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){requestAnimationFrame(step);o.disconnect()}})).observe(el)});
+// 3D tilt cards
+if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.card,.feature,.hero-card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});c.addEventListener('mouseleave',()=>c.style.transform='')})}
+// Three.js hero: rotating wireframe planet + starfield
+(function(){try{const canvas=document.getElementById('bg3d');const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(55,2,.1,100);cam.position.z=7;
+const planet=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,2),new THREE.MeshBasicMaterial({color:0x38e1ff,wireframe:true,transparent:true,opacity:.32}));planet.position.x=3.4;scene.add(planet);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshBasicMaterial({color:0x7c6cff,wireframe:true,transparent:true,opacity:.5}));core.position.x=3.4;scene.add(core);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3,.012,8,140),new THREE.MeshBasicMaterial({color:0x38e1ff,transparent:true,opacity:.55}));ring.position.x=3.4;ring.rotation.x=1.25;scene.add(ring);
+const starGeo=new THREE.BufferGeometry();const N=650,pos=new Float32Array(N*3);for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*26;starGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9fd8ff,size:.035,transparent:true,opacity:.85})));
+let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function anim(t){requestAnimationFrame(anim);const s=t*.00016;planet.rotation.y=s*2.2;planet.rotation.x=s;core.rotation.y=-s*3.4;ring.rotation.z=s*1.6;cam.position.x+=(mx*1.1-cam.position.x)*.04;cam.position.y+=(-my*.8-cam.position.y)*.04;cam.lookAt(1.4,0,0);renderer.render(scene,cam);if(reduced)cancelAnimationFrame(anim)})(0);
+}catch(e){console.warn('3D background unavailable',e)}})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>

@@ -75,7 +75,7 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:8px 0 14px}
 .contact p{color:var(--muted);margin:12px auto 28px;max-width:560px}
 footer{border-top:1px solid var(--line);margin-top:60px;padding:28px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
 
-#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.85;pointer-events:none}
+#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.6;pointer-events:none}
 .hero{position:relative}
 .hero>*{position:relative;z-index:1}
 .type-caret{display:inline-block;width:3px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
@@ -283,11 +283,11 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){requestAnim
 if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.card,.feature,.hero-card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});c.addEventListener('mouseleave',()=>c.style.transform='')})}
 // Three.js hero: rotating wireframe planet + starfield
 (function(){try{const canvas=document.getElementById('bg3d');const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(55,2,.1,100);cam.position.z=7;
-const planet=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,2),new THREE.MeshBasicMaterial({color:0x38e1ff,wireframe:true,transparent:true,opacity:.32}));planet.position.x=3.4;scene.add(planet);
-const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshBasicMaterial({color:0x7c6cff,wireframe:true,transparent:true,opacity:.5}));core.position.x=3.4;scene.add(core);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(3,.012,8,140),new THREE.MeshBasicMaterial({color:0x38e1ff,transparent:true,opacity:.55}));ring.position.x=3.4;ring.rotation.x=1.25;scene.add(ring);
+const planet=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,2),new THREE.MeshBasicMaterial({color:0x38e1ff,wireframe:true,transparent:true,opacity:.32}));planet.position.x=4.3;scene.add(planet);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshBasicMaterial({color:0x7c6cff,wireframe:true,transparent:true,opacity:.5}));core.position.x=4.3;scene.add(core);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3,.012,8,140),new THREE.MeshBasicMaterial({color:0x38e1ff,transparent:true,opacity:.55}));ring.position.x=4.3;ring.rotation.x=1.25;scene.add(ring);
 const starGeo=new THREE.BufferGeometry();const N=650,pos=new Float32Array(N*3);for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*26;starGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9fd8ff,size:.035,transparent:true,opacity:.85})));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9fd8ff,size:.035,transparent:true,opacity:.6})));
 let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;

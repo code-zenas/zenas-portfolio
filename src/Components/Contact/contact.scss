@@ -1,0 +1,10 @@
+@import '../../styles/variables';
+
+.contact {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(56,225,255,0.12), rgba(124,108,255,0.12));
+  border: 1px solid rgba(56,225,255,0.35); border-radius: 22px;
+  padding: 52px 28px; margin: 70px 0 30px;
+  p { color: $muted; margin: 12px auto 28px; max-width: 560px; }
+  .contact-btns { justify-content: center; }
+}

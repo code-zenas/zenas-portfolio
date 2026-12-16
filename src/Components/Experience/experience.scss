@@ -1,0 +1,17 @@
+@import '../../styles/variables';
+
+.timeline {
+  border-left: 2px solid $line; margin-left: 8px; padding-left: 30px;
+  display: grid; gap: 30px;
+  .t-item {
+    position: relative;
+    &::before {
+      content: ''; position: absolute; left: -38px; top: 7px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: $accent; box-shadow: 0 0 16px rgba(56,225,255,0.8);
+    }
+    h3 { font-size: 1.08rem; }
+    .when { color: $accent; font-size: 0.87rem; font-weight: 600; }
+    p { color: $muted; font-size: 0.96rem; max-width: 780px; }
+  }
+}

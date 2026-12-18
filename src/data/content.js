@@ -10,31 +10,37 @@ export const stats = [
 export const storyChapters = [
   {
     year: '2022',
+    badges: [{ icon: '🎓', label: 'IIC / LMU' }, { icon: '💻', label: 'Suktas' }],
     title: '🇳🇵 Itahari, Nepal — where it started',
     text: 'Started my B.S. in Computing at Itahari International College (London Metropolitan University) while working as a web developer at Suktas — learning by shipping real client websites, not just coursework.',
   },
   {
     year: '2023',
+    badges: [{ icon: '🏆', label: 'Hackathon Winner' }, { icon: '🎤', label: 'Futurama IoT' }],
     title: '🏆 Hackathon winner & IoT presenter',
     text: 'Won the IIC Quest Hackathon, presented IoT work at Futurama 2023, and interned as a full-stack developer at ING Skill Academy in Kathmandu.',
   },
   {
     year: '2024',
+    badges: [{ icon: '🛰️', label: 'Astrobot Rover' }, { icon: '✈️', label: 'Moved to USA' }],
     title: '🛰️ Astrobot Rover + a new country',
     text: 'Graduated with Upper Second Class Honours after building the Astrobot Rover — a sensor rover streaming live telemetry to a React + Django platform. Then moved to the United States and started over in Houston, Texas.',
   },
   {
     year: '2025',
+    badges: [{ icon: '🎖️', label: 'Army Reserve' }, { icon: '🇺🇸', label: 'U.S. Citizen' }, { icon: '🛡️', label: 'Secret Clearance' }],
     title: '🎖️ U.S. Army Reserve & American citizen',
     text: 'Enlisted as a Petroleum Supply Specialist (92F), graduated as Honor Graduate at both Basic Training and AIT, earned an active DoD Secret clearance, and naturalized as a U.S. citizen at Fort Jackson on July 16, 2025.',
   },
   {
     year: '2026',
+    badges: [{ icon: '🎓', label: 'SNHU 4.0' }, { icon: '🛒', label: 'Walmart' }, { icon: '🏭', label: 'Molex' }],
     title: '🎓 SNHU 4.0, Molex, and building in public',
     text: 'Now in Killeen, Texas: B.S. Computer Science at SNHU with a 4.0 GPA (100% funded through Walmart Live Better U), full-time at Molex, IBM + Google certificates done — and this website, deployed from GitHub, as proof of work.',
   },
   {
     year: 'Next',
+    badges: [{ icon: '🚀', label: 'Remote Tech Role' }, { icon: '🔐', label: 'M.S. Cyber Security' }],
     title: '🚀 Remote tech role + M.S. Cyber Security',
     text: "The goal: a remote IT / software / cybersecurity role where I ship real products, and a master's in Cyber Security. If you're hiring — this site is my interview before the interview.",
   },

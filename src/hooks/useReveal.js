@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-// Adds .in to every .reveal element as it scrolls into view.
+// show section when scroll
 export default function useReveal() {
   useEffect(() => {
     const io = new IntersectionObserver(

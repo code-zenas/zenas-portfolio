@@ -1,0 +1,49 @@
+@import '../../styles/variables';
+
+// filter buttons
+.cert-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+
+  button {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid $line;
+    background: $card;
+    color: $muted;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover { color: $text; border-color: rgba(56, 225, 255, 0.55); }
+    &.active {
+      background: linear-gradient(92deg, $accent, $accent2);
+      color: #04101e;
+      border-color: transparent;
+    }
+  }
+}
+
+// certificate cards
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+
+  .cert-card {
+    background: $card;
+    border: 1px solid $line;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+
+    &:hover { transform: translateY(-4px); border-color: rgba(56, 225, 255, 0.55); }
+    .cert-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+    h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    p { color: $muted; font-size: 0.86rem; }
+  }
+}

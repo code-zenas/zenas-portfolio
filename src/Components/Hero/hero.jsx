@@ -33,7 +33,7 @@ function useTyping() {
   return text;
 }
 
-// Rotating wireframe planet + orbit ring + starfield (Three.js)
+// 3d planet background
 function ThreeScene() {
   const canvasRef = useRef(null);
   useEffect(() => {

@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { storyChapters } from '../../data/content';
 import './story.scss';
 
-// "The Climb" — scroll through the chapters and badges drop into the backpack.
+// my story, badges unlock on scroll
 const Story = () => {
-  const [unlocked, setUnlocked] = useState(0); // chapters reached
+  const [unlocked, setUnlocked] = useState(0); // done chapters
   const [active, setActive] = useState(0);
   const chapterRefs = useRef([]);
 

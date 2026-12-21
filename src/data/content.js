@@ -1,4 +1,4 @@
-// All portfolio content in one place — edit here, components render it.
+// all my site data is here
 
 export const stats = [
   { value: '4.0', label: 'SNHU GPA' },
@@ -161,4 +161,20 @@ export const education = [
     title: '🏅 Achievements',
     text: 'IIC Quest Hackathon winner · Futurama 2023 IoT presenter · Robotics competition runner-up · Army Honor Graduate (BCT & AIT) · Vets to Drones member.',
   },
+];
+
+// my certificates
+export const certificates = [
+  { name: 'IBM Full Stack Software Developer', from: 'IBM / Coursera', type: 'tech', icon: '💻' },
+  { name: 'Google Data Analytics', from: 'Google / Coursera', type: 'tech', icon: '📊' },
+  { name: 'Google AI Professional', from: 'Google / Coursera', type: 'tech', icon: '🤖' },
+  { name: 'Customer Service Foundations', from: 'LinkedIn Learning', type: 'work', icon: '🎧' },
+  { name: 'Honor Graduate - Basic Training', from: 'U.S. Army', type: 'army', icon: '🎖️' },
+  { name: 'Honor Graduate - AIT (92F)', from: 'U.S. Army', type: 'army', icon: '🎖️' },
+  { name: 'Vets to Drones - Part 107 Prep', from: 'Vets to Drones', type: 'army', icon: '🛸' },
+  { name: 'HIPAA - Field', from: 'Walmart Training', type: 'work', icon: '🏥' },
+  { name: 'AML & Anti-Fraud Foundations', from: 'Walmart Training', type: 'work', icon: '🛡️' },
+  { name: 'Card Reader Security', from: 'Walmart Training', type: 'work', icon: '💳' },
+  { name: 'Hazardous Materials Foundations', from: 'Walmart Training', type: 'work', icon: '⚠️' },
+  { name: 'PPE - Personal Protective Equipment', from: 'Walmart Training', type: 'work', icon: '🦺' },
 ];

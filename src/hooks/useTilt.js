@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-// 3D tilt on cards (desktop hover only).
+// card tilt on mouse move
 export default function useTilt() {
   useEffect(() => {
     if (!window.matchMedia('(hover:hover)').matches) return undefined;

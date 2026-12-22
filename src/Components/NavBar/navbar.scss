@@ -10,5 +10,15 @@
     span { color: $accent; } &:hover { text-decoration: none; } }
   .navlinks { display: flex; gap: 26px; font-size: 0.95rem;
     a { color: $muted; &:hover { color: $text; text-decoration: none; } } }
-  @media (max-width: 760px) { .navlinks { display: none; } }
+  // menu button only on mobile
+  .menu-btn { display: none; background: none; border: 1px solid $line; border-radius: 8px;
+    color: $text; font-size: 1.1rem; padding: 4px 12px; cursor: pointer; }
+  @media (max-width: 760px) {
+    .menu-btn { display: block; }
+    .navlinks { display: none; }
+    .navlinks.open { display: flex; flex-direction: column; gap: 0;
+      position: absolute; top: 62px; left: 0; right: 0; padding: 8px 22px 16px;
+      background: rgba(5, 8, 20, 0.97); border-bottom: 1px solid $line;
+      a { padding: 10px 0; font-size: 1rem; } }
+  }
 }

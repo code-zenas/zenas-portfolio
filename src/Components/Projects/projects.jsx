@@ -26,7 +26,10 @@ const Projects = () => (
           <div className="tags">
             {p.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
           </div>
-          <p className="project-link"><a href={p.code}>GitHub →</a></p>
+          <p className="project-link">
+            {p.live && <a href={p.live}>▶ Live Demo&nbsp;&nbsp;</a>}
+            <a href={p.code}>GitHub →</a>
+          </p>
         </div>
       ))}
     </div>

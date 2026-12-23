@@ -79,6 +79,13 @@ export const featuredProject = {
 
 export const projects = [
   {
+    title: '🔍 Zenas Vision — Final Vision Inspection',
+    text: 'My own camera inspection station for connector parts, built from my manufacturing experience. It checks epoxy level, FOD, shell cleanliness on both sides, and pin/socket count with positions — one part or many parts in a single photo, with a focus view that darkens everything except the part. Demo login: zenas / zenas.',
+    tags: ['React', 'SCSS', 'Computer Vision', 'Manufacturing'],
+    live: 'https://zenas-vision.netlify.app/',
+    code: 'https://github.com/code-zenas/zenas-vision',
+  },
+  {
     title: '🛒 E-Commerce Website',
     text: 'Full-stack online store built with Django/Python — product catalog, cart, and order flow.',
     tags: ['Python', 'Django'],

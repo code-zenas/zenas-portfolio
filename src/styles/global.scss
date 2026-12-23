@@ -13,6 +13,12 @@ body {
   overflow-x: hidden;
 }
 a { color: $accent; text-decoration: none; &:hover { text-decoration: underline; } }
+// show focus for keyboard users
+a:focus-visible, button:focus-visible {
+  outline: 3px solid $accent;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 section { padding: 64px 0 8px; }
 .kicker { color: $accent; font-weight: 700; letter-spacing: 2.5px; font-size: 0.8rem; text-transform: uppercase; }

@@ -19,6 +19,13 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
   border-radius: 6px;
 }
+// hidden until tab key
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 100;
+  background: $card; color: $text; padding: 10px 16px;
+  border: 1px solid $accent; border-radius: 10px; font-weight: 700;
+  &:focus { top: 14px; }
+}
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 section { padding: 64px 0 8px; }
 .kicker { color: $accent; font-weight: 700; letter-spacing: 2.5px; font-size: 0.8rem; text-transform: uppercase; }

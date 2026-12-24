@@ -19,8 +19,10 @@ function App() {
   useTilt();
   return (
     <>
+      {/* skip nav for keyboard users */}
+      <a className="skip-link" href="#top">Skip to content</a>
       <NavBar />
-      <div className="wrap" id="top">
+      <main className="wrap" id="top" tabIndex={-1}>
         <Hero />
         <Stats />
         <Story />
@@ -30,7 +32,7 @@ function App() {
         <Education />
         <Certifications />
         <Contact />
-      </div>
+      </main>
       <Footer />
     </>
   );

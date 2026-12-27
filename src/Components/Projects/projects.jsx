@@ -15,8 +15,8 @@ const Projects = () => (
           {featuredProject.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
         </div>
         <div className="btns feature-btns">
-          <a className="btn primary" href={featuredProject.live}>▶ Live Demo</a>
-          <a className="btn ghost" href={featuredProject.code}>View Code</a>
+          <a className="btn primary" href={featuredProject.live} target="_blank" rel="noreferrer">▶ Live Demo</a>
+          <a className="btn ghost" href={featuredProject.code} target="_blank" rel="noreferrer">View Code</a>
         </div>
       </div>
       {projects.map((p) => (
@@ -27,8 +27,8 @@ const Projects = () => (
             {p.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
           </div>
           <p className="project-link">
-            {p.live && <a href={p.live}>▶ Live Demo&nbsp;&nbsp;</a>}
-            <a href={p.code}>GitHub →</a>
+            {p.live && <a href={p.live} target="_blank" rel="noreferrer">▶ Live Demo&nbsp;&nbsp;</a>}
+            <a href={p.code} target="_blank" rel="noreferrer">GitHub →</a>
           </p>
         </div>
       ))}

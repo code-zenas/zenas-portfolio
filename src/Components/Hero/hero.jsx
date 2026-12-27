@@ -143,8 +143,8 @@ const Hero = () => {
         <h3>Geenesh Acharya</h3>
         <p>Killeen, Texas · Remote, U.S.</p>
         <p className="hero-links">
-          <a href="https://github.com/code-zenas">GitHub</a> ·{' '}
-          <a href="https://www.linkedin.com/in/geenesh">LinkedIn</a> ·{' '}
+          <a href="https://github.com/code-zenas" target="_blank" rel="noreferrer">GitHub</a> ·{' '}
+          <a href="https://www.linkedin.com/in/geenesh" target="_blank" rel="noreferrer">LinkedIn</a> ·{' '}
           <a href="mailto:geenesh01@gmail.com">Email</a>
         </p>
       </div>

@@ -4,3 +4,9 @@
   border-top: 1px solid $line; margin-top: 60px; padding: 28px 0 40px;
   color: $muted; font-size: 0.9rem; text-align: center;
 }
+
+// back to top link
+.top-link {
+  display: inline-block; margin-top: 10px; color: $accent; text-decoration: none;
+}
+.top-link:hover { text-decoration: underline; }

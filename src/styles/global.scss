@@ -1,7 +1,8 @@
 @import 'variables';
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+// keep section title below sticky nav
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
 body {
   background:
     radial-gradient(1100px 550px at 85% -5%, rgba(124, 108, 255, 0.28), transparent 60%),

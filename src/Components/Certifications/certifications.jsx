@@ -8,10 +8,12 @@ const filters = [
   { key: 'tech', label: 'Tech' },
   { key: 'army', label: 'Army' },
   { key: 'work', label: 'Work' },
+  { key: 'volunteer', label: 'Volunteer' },
 ];
 
 const Certifications = () => {
   const [type, setType] = useState('all');
+  const [open, setOpen] = useState(null);
 
   // show only selected type
   const list = type === 'all'
@@ -22,7 +24,7 @@ const Certifications = () => {
     <section id="certifications" className="reveal">
       <div className="kicker">Certifications</div>
       <h2>My certificate wall</h2>
-      <p className="sub">Certificates I earned from tech, Army and work. More coming soon.</p>
+      <p className="sub">Certificates I earned from tech, Army and work. Click a card to see my certificate.</p>
 
       <div className="cert-filters">
         {filters.map((f) => (
@@ -39,13 +41,32 @@ const Certifications = () => {
 
       <div className="cert-grid">
         {list.map((c) => (
-          <div className="cert-card" key={c.name}>
+          <button
+            type="button"
+            className="cert-card"
+            key={c.name}
+            onClick={() => c.file && setOpen(c)}
+          >
             <span className="cert-icon">{c.icon}</span>
             <h3>{c.name}</h3>
             <p>{c.from}</p>
-          </div>
+            {c.file && <span className="cert-view">👁 View certificate</span>}
+          </button>
         ))}
       </div>
+
+      {/* certificate popup */}
+      {open && (
+        <div className="cert-popup" onClick={() => setOpen(null)}>
+          <div className="cert-popup-box" onClick={(e) => e.stopPropagation()}>
+            <div className="cert-popup-head">
+              <h3>{open.name}</h3>
+              <button type="button" onClick={() => setOpen(null)}>✕</button>
+            </div>
+            <img src={open.file} alt={open.name} />
+          </div>
+        </div>
+      )}
     </section>
   );
 };

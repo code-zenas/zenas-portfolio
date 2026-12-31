@@ -170,18 +170,31 @@ export const education = [
   },
 ];
 
-// my certificates
+// my certificates, click to see
 export const certificates = [
-  { name: 'IBM Full Stack Software Developer', from: 'IBM / Coursera', type: 'tech', icon: '💻' },
-  { name: 'Google Data Analytics', from: 'Google / Coursera', type: 'tech', icon: '📊' },
-  { name: 'Google AI Professional', from: 'Google / Coursera', type: 'tech', icon: '🤖' },
-  { name: 'Customer Service Foundations', from: 'LinkedIn Learning', type: 'work', icon: '🎧' },
+  { name: 'IBM Full Stack Software Developer', from: 'IBM / Coursera', type: 'tech', icon: '💻', file: '/certificates/ibm-full-stack.jpg' },
+  { name: 'Google Data Analytics', from: 'Google / Coursera', type: 'tech', icon: '📊', file: '/certificates/google-data-analytics.jpg' },
+  { name: 'Google AI Professional', from: 'Google / Coursera', type: 'tech', icon: '🤖', file: '/certificates/google-ai.jpg' },
+  { name: 'Node.js', from: 'LinkedIn Learning', type: 'tech', icon: '🟢', file: '/certificates/nodejs.jpg' },
+  { name: 'Git and GitHub', from: 'LinkedIn Learning', type: 'tech', icon: '🐙', file: '/certificates/git-github.jpg' },
+  { name: 'Web Developer', from: 'LinkedIn Learning', type: 'tech', icon: '🌐', file: '/certificates/web-developer.jpg' },
+  { name: 'Python Essential Training', from: 'LinkedIn Learning', type: 'tech', icon: '🐍', file: '/certificates/python.jpg' },
+  { name: 'Linux Command Line', from: 'LinkedIn Learning', type: 'tech', icon: '🐧', file: '/certificates/linux.jpg' },
   { name: 'Honor Graduate - Basic Training', from: 'U.S. Army', type: 'army', icon: '🎖️' },
   { name: 'Honor Graduate - AIT (92F)', from: 'U.S. Army', type: 'army', icon: '🎖️' },
-  { name: 'Vets to Drones - Part 107 Prep', from: 'Vets to Drones', type: 'army', icon: '🛸' },
+  { name: 'Petroleum Supply Specialist Diploma', from: 'U.S. Army', type: 'army', icon: '⛽', file: '/certificates/petroleum-supply-diploma.jpg' },
+  { name: 'Quartermaster Affiliation', from: 'U.S. Army', type: 'army', icon: '🎖️', file: '/certificates/quartermaster.jpg' },
+  { name: 'BSEP Completion', from: 'U.S. Army', type: 'army', icon: '📚', file: '/certificates/bsep.jpg' },
+  { name: 'Vets to Drones - Orientation', from: 'Vets to Drones', type: 'army', icon: '🛸', file: '/certificates/v2d-orientation.jpg' },
+  { name: 'Vets to Drones - Basic Flight', from: 'Vets to Drones', type: 'army', icon: '🛸', file: '/certificates/v2d-basic-flight.jpg' },
+  { name: 'Vets to Drones - UAS Industry', from: 'Vets to Drones', type: 'army', icon: '🛸', file: '/certificates/v2d-uas-industry.jpg' },
+  { name: 'Vets to Drones - Mission Ready', from: 'Vets to Drones', type: 'army', icon: '🛸', file: '/certificates/v2d-mission-ready.jpg' },
+  { name: 'Customer Service Foundations', from: 'LinkedIn Learning', type: 'work', icon: '🎧', file: '/certificates/customer-service.jpg' },
   { name: 'HIPAA - Field', from: 'Walmart Training', type: 'work', icon: '🏥' },
   { name: 'AML & Anti-Fraud Foundations', from: 'Walmart Training', type: 'work', icon: '🛡️' },
   { name: 'Card Reader Security', from: 'Walmart Training', type: 'work', icon: '💳' },
   { name: 'Hazardous Materials Foundations', from: 'Walmart Training', type: 'work', icon: '⚠️' },
   { name: 'PPE - Personal Protective Equipment', from: 'Walmart Training', type: 'work', icon: '🦺' },
+  { name: 'IIC INNOVEX 2023 Volunteer', from: 'Itahari International College', type: 'volunteer', icon: '🤝', file: '/certificates/volunteer-innovex.jpg' },
+  { name: 'Greater Austin Nepali Society Seva', from: 'Greater Austin Nepali Society', type: 'volunteer', icon: '🙏', file: '/certificates/volunteer-austin-nepali.jpg' },
 ];

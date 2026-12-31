@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { certificates } from '../../data/content';
 import './certifications.scss';
 
@@ -14,6 +14,14 @@ const filters = [
 const Certifications = () => {
   const [type, setType] = useState('all');
   const [open, setOpen] = useState(null);
+
+  // esc key closes popup
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => e.key === 'Escape' && setOpen(null);
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [open]);
 
   // show only selected type
   const list = type === 'all'
@@ -32,6 +40,7 @@ const Certifications = () => {
             key={f.key}
             type="button"
             className={type === f.key ? 'active' : ''}
+            aria-pressed={type === f.key}
             onClick={() => setType(f.key)}
           >
             {f.label}
@@ -58,10 +67,16 @@ const Certifications = () => {
       {/* certificate popup */}
       {open && (
         <div className="cert-popup" onClick={() => setOpen(null)}>
-          <div className="cert-popup-box" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="cert-popup-box"
+            role="dialog"
+            aria-modal="true"
+            aria-label={open.name}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="cert-popup-head">
               <h3>{open.name}</h3>
-              <button type="button" onClick={() => setOpen(null)}>✕</button>
+              <button type="button" aria-label="Close" onClick={() => setOpen(null)}>✕</button>
             </div>
             <img src={open.file} alt={open.name} />
           </div>

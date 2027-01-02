@@ -49,19 +49,24 @@ const Certifications = () => {
       </div>
 
       <div className="cert-grid">
-        {list.map((c) => (
-          <button
-            type="button"
-            className="cert-card"
-            key={c.name}
-            onClick={() => c.file && setOpen(c)}
-          >
-            <span className="cert-icon">{c.icon}</span>
-            <h3>{c.name}</h3>
-            <p>{c.from}</p>
-            {c.file && <span className="cert-view">👁 View certificate</span>}
-          </button>
-        ))}
+        {list.map((c) => {
+          // no file yet, just show card
+          const card = (
+            <>
+              <span className="cert-icon">{c.icon}</span>
+              <h3>{c.name}</h3>
+              <p>{c.from}</p>
+              {c.file && <span className="cert-view">👁 View certificate</span>}
+            </>
+          );
+          return c.file ? (
+            <button type="button" className="cert-card" key={c.name} onClick={() => setOpen(c)}>
+              {card}
+            </button>
+          ) : (
+            <div className="cert-card no-click" key={c.name}>{card}</div>
+          );
+        })}
       </div>
 
       {/* certificate popup */}

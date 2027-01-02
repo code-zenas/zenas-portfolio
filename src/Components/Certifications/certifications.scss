@@ -55,6 +55,12 @@
   cursor: pointer;
   width: 100%;
 
+  // no image to open
+  &.no-click {
+    cursor: default;
+    &:hover { transform: none; border-color: $line; }
+  }
+
   .cert-view {
     display: block;
     margin-top: 12px;
